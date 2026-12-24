@@ -926,13 +926,6 @@ namespace Bliss.Features.Aim
 
         public override void DrawMenu(Ui ui)
         {
-            if (GameState.HumansPresent && !GameState.CombatAllowed)
-            {
-                ui.Warning();
-                ui.Tip("Other people are in this raid so aim stays off");
-                ui.Label("Paused: other players present");
-            }
-
             int mode = (int)_cfg.Aimbot;
             if (ui.Dropdown("Aimbot", ref mode, ModeNames)) _cfg.Aimbot = (Mode)mode;
             using (ui.Disabled(_cfg.Aimbot == Mode.Off || _cfg.Aimbot == Mode.Always))

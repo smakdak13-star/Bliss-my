@@ -845,12 +845,6 @@ namespace Bliss.Features.World
 
         public override void DrawMenu(Ui ui)
         {
-            if (GameState.HumansPresent && !GameState.CombatAllowed)
-            {
-                ui.Warning();
-                ui.Label("Paused: other players present");
-            }
-
             ui.Separator();
             ui.Label("Atmosphere");
             LookRows(ui);

@@ -76,7 +76,7 @@ namespace Bliss.Game
 
         public static bool HumansPresent { get; private set; }
 
-        public static bool CombatAllowed => !Panic && !HumansPresent;
+        public static bool CombatAllowed => !Panic;
 
         public static bool Panic;
 

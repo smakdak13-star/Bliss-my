@@ -82,7 +82,7 @@ namespace Bliss.Features.Fun
 
         private async void Spawn()
         {
-            if (!Allowed) { MenuSystem.Toast("Not in a raid (or other players present)"); return; }
+            if (!Allowed) { MenuSystem.Toast("Not in a raid"); return; }
             if (_busy || _ids.Length == 0 || _pick < 0 || _pick >= _ids.Length) return;
             var me = GameState.Local;
             var world = Singleton<GameWorld>.Instance;
@@ -166,7 +166,7 @@ namespace Bliss.Features.Fun
 
         private static void Airdrop()
         {
-            if (!Allowed) { MenuSystem.Toast("Not in a raid (or other players present)"); return; }
+            if (!Allowed) { MenuSystem.Toast("Not in a raid"); return; }
             var me = GameState.Local;
             var world = Singleton<GameWorld>.Instance;
             if (me == null || world == null) return;
@@ -183,12 +183,6 @@ namespace Bliss.Features.Fun
 
         public override void DrawMenu(Ui ui)
         {
-            if (GameState.HumansPresent && !GameState.CombatAllowed)
-            {
-                ui.Warning();
-                ui.Label("Paused: other players present");
-            }
-
             ui.Tip("Type part of an item's name and press Enter");
             if (ui.TextField("Search items", ref _query, 40)) Search();
             if (_names.Length > 0)

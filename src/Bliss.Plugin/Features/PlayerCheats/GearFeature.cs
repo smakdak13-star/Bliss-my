@@ -169,7 +169,7 @@ namespace Bliss.Features.PlayerCheats
 
         private static void Repair()
         {
-            if (!Allowed) { MenuSystem.Toast("Not in a raid (or other players present)"); return; }
+            if (!Allowed) { MenuSystem.Toast("Not in a raid"); return; }
             var eq = GameState.Local?.Profile?.Inventory?.Equipment;
             if (eq == null) { MenuSystem.Toast("No equipment found"); return; }
             int items = 0;

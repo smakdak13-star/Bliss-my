@@ -447,13 +447,6 @@ namespace Bliss.Features.Esp
 
         public override void DrawMenu(Ui ui)
         {
-            if (GameState.HumansPresent)
-            {
-                ui.Warning();
-                ui.Tip("Other people are in this raid so ESP stays off");
-                ui.Label("Paused: other players present");
-            }
-
             ui.Toggle("ESP", ref _cfg.Enabled, ref _cfg.ToggleKey);
             using (ui.Disabled(!_cfg.Enabled))
             {

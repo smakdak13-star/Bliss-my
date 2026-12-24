@@ -171,7 +171,7 @@ namespace Bliss.Features.World
 
         private void StartSwitches()
         {
-            if (!Allowed) { MenuSystem.Toast("Not in a raid (or other players present)"); return; }
+            if (!Allowed) { MenuSystem.Toast("Not in a raid"); return; }
             _switched = 0;
             _pressed.Clear();
             _switchUntil = Time.unscaledTime + 20f;

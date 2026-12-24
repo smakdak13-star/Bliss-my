@@ -37,7 +37,7 @@ namespace Bliss.Features.Fun
                 MenuSystem.Toast(_cfg.Enabled ? "Bullet time on" : "Bullet time off");
             }
 
-            bool allowed = GameState.InRaid && !GameState.HumansPresent && !GameState.Panic;
+            bool allowed = GameState.InRaid && !GameState.Panic;
             bool want = allowed && (_cfg.Enabled || (_cfg.Hold && Hotkey.Held(_cfg.Key)));
 
             if (!allowed) { Restore(); return; }

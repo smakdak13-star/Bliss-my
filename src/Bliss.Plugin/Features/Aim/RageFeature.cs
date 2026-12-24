@@ -627,12 +627,6 @@ namespace Bliss.Features.Aim
 
         public override void DrawMenu(Ui ui)
         {
-            if (GameState.HumansPresent && !GameState.CombatAllowed)
-            {
-                ui.Warning();
-                ui.Tip("Other people are in this raid so rage stays off");
-                ui.Label("Paused: other players present");
-            }
             AimFeature.DrawSilentAim(ui);
             ui.Tip("A wider FOV for silent aim only (120 = all around)");
             ui.Toggle("Silent aim FOV", ref _cfg.SilentFovOn);
